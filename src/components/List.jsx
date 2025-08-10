@@ -77,7 +77,7 @@ export default function List(){
                             setLoading(false);
                         }
                     })()
-        }, 1000));
+        }, 5000));
     }
 
     useEffect(()=>{
@@ -111,7 +111,9 @@ export default function List(){
                         <button className="btn btn-primary w-100 mt-2" onClick={()=>{handleCreate();}}>Create</button>
                     </div>
                     <div className="col-md-12">
+                        
                         <h1 className="my-4">List</h1>
+                        { loading && <div className="alert alert-warning">Loading...</div>}
                         {list.sort((a, b) => b.id - a.id).map((item, index)=>(
                             <>
                             <div className="d-block shadow p-4 my-2 rounded-4" key={item.firebaseKey}>
